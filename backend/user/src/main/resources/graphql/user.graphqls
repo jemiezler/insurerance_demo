@@ -1,0 +1,28 @@
+type UserProfile {
+    id: ID!
+    externalId: String!
+    email: String!
+    firstName: String
+    lastName: String
+    phone: String
+    timezone: String
+    language: String
+    kycStatus: KycStatus
+    createdAt: String
+    updatedAt: String
+}
+
+enum KycStatus {
+    PENDING
+    VERIFIED
+    REJECTED
+}
+
+type Query {
+    me: UserProfile
+    getUserByExternalId(externalId: String!): UserProfile
+}
+
+type Mutation {
+    updateUserProfile(firstName: String, lastName: String, phone: String, timezone: String, language: String): UserProfile
+}

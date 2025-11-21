@@ -1,0 +1,33 @@
+version: "3.8"
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: insurance
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:25.0.1
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+    command: start-dev
+    ports:
+      - "8080:8080"
+
+  eureka:
+    image: openjdk:25-jdk
+    working_dir: /app
+    volumes:
+      - ./eureka-server:/app
+    command: [ "sh", "-c", "java -jar eureka-server.jar" ]
+    ports:
+      - "8761:8761"
+
+volumes:
+  pgdata:
